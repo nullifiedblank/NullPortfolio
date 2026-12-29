@@ -257,7 +257,101 @@
             #home .home-work { padding-top:8px; }
         }
         @media (prefers-reduced-motion:reduce) {
-            #home *, #home *::before, #home *::after, #home-marquees .animate-marquee { transition:none !important; animation:none !important; }
+            #home *, #home *::before, #home *::after, #home-marquees .null-band-track { transition:none !important; animation:none !important; }
+        }
+
+        /* Signature background: independent static rotation and seamless GPU-translated tracks. */
+        #home-marquees {
+            --null-band-bg:rgba(5,5,5,.045);
+            --null-band-edge:rgba(5,5,5,.13);
+            --null-band-fill:rgba(5,5,5,.19);
+            --null-band-outline:rgba(5,5,5,.21);
+            overflow:hidden;
+            isolation:isolate;
+        }
+        .dark #home-marquees {
+            --null-band-bg:rgba(255,255,255,.045);
+            --null-band-edge:rgba(255,255,255,.14);
+            --null-band-fill:rgba(255,255,255,.20);
+            --null-band-outline:rgba(255,255,255,.23);
+        }
+        #home-marquees .null-band {
+            position:absolute;
+            width:165vmax;
+            height:clamp(64px,9vmax,124px);
+            overflow:hidden;
+            background:var(--null-band-bg);
+            border-block:1px solid var(--null-band-edge);
+            display:flex;
+            align-items:center;
+            contain:paint;
+        }
+        #home-marquees .null-band-primary {
+            top:65%; left:60%;
+            transform:translate(-50%,-50%) rotate(-12deg);
+        }
+        #home-marquees .null-band-secondary {
+            top:72%; left:75%;
+            height:clamp(50px,7vmax,98px);
+            transform:translate(-50%,-50%) rotate(-67deg);
+            background:transparent;
+        }
+        #home-marquees .null-band-track {
+            display:flex;
+            flex:none;
+            width:max-content;
+            animation:null-band-scroll 58s linear infinite;
+            will-change:transform;
+            transform:translate3d(0,0,0);
+            backface-visibility:hidden;
+        }
+        #home-marquees .null-band-secondary .null-band-track {
+            animation-duration:76s;
+            animation-direction:reverse;
+        }
+        #home-marquees .null-band-group {
+            /* Both groups have identical widths; one full group equals exactly half the track. */
+            display:grid;
+            grid-template-columns:repeat(12,minmax(0,1fr));
+            align-items:center;
+            flex:0 0 auto;
+            width:max(180vmax,1600px);
+        }
+        #home-marquees .null-band-word {
+            position:relative;
+            text-align:center;
+            color:var(--null-band-fill);
+            font-family:Inter,sans-serif;
+            font-size:clamp(2.25rem,5vmax,4.75rem);
+            line-height:1;
+            font-weight:800;
+            letter-spacing:-.075em;
+            white-space:nowrap;
+        }
+        #home-marquees .null-band-word::after {
+            content:"";
+            position:absolute;
+            top:50%; right:0;
+            width:4px; height:4px;
+            border-radius:50%;
+            background:var(--null-band-edge);
+            transform:translate(50%,-50%);
+        }
+        #home-marquees .null-band-secondary .null-band-word {
+            color:transparent;
+            -webkit-text-stroke:1px var(--null-band-outline);
+            font-size:clamp(1.9rem,4vmax,3.65rem);
+        }
+        @keyframes null-band-scroll {
+            from { transform:translate3d(0,0,0); }
+            to { transform:translate3d(-50%,0,0); }
+        }
+        @media (max-width:599px) {
+            #home-marquees .null-band-primary { top:43%; left:60%; }
+            #home-marquees .null-band-secondary { top:64%; left:77%; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            #home-marquees .null-band-track { animation:none; will-change:auto; }
         }
     </style>
 </head>
@@ -313,19 +407,68 @@
     
     <!-- FIXED HOME BACKGROUND MARQUEES -->
     <div id="home-marquees" aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none transition-opacity opacity-100">
-        <!-- 1. Background Angled Marquee -->
-        <div class="absolute top-[65%] left-[60%] -translate-x-1/2 -translate-y-1/2 h-24 w-[200vh] flex items-center justify-center opacity-10 -rotate-12 bg-white mix-blend-difference">
-            <div class="flex animate-marquee whitespace-nowrap min-w-full">
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
+        <div class="null-band null-band-primary">
+            <div class="null-band-track">
+                <div class="null-band-group">
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                </div>
+                <div class="null-band-group">
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                </div>
             </div>
         </div>
-
-        <!-- 2. Foreground Angled Marquee -->
-        <div class="absolute top-[70%] left-[75%] -translate-x-1/2 -translate-y-1/2 h-24 w-[300vh] flex items-center justify-center opacity-20 rotate-[-70deg] bg-white mix-blend-difference">
-            <div class="flex animate-marquee whitespace-nowrap min-w-full">
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
+        <div class="null-band null-band-secondary">
+            <div class="null-band-track">
+                <div class="null-band-group">
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                </div>
+                <div class="null-band-group">
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                    <span class="null-band-word">NULL</span>
+                </div>
             </div>
         </div>
     </div>
