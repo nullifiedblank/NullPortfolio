@@ -204,6 +204,60 @@
         #seo .seo-case-icon { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; border:1px solid var(--seo-line); background:var(--seo-soft); border-radius:10px; }
         #seo button:focus-visible, #seo summary:focus-visible, #seo select:focus-visible, #seo canvas:focus-visible { outline:2px solid var(--seo-ink); outline-offset:3px; }
         @media (max-width:640px) { #seo .seo-metric { padding:12px; } #seo .seo-chart { height:205px; } #seo .seo-case summary { padding:14px; gap:10px; } }
+
+        /* Home: editorial layout using the portfolio's existing card palette. */
+        #home { --home-ink:#050505; --home-muted:#6b7280; --home-line:#e5e7eb; --home-panel:#ffffff; --home-inset:#f3f4f6; --home-title-muted:#4b5563; }
+        .dark #home { --home-ink:#ffffff; --home-muted:#9ca3af; --home-line:#1f2937; --home-panel:#18181b; --home-inset:#27272a; --home-title-muted:#d1d5db; }
+        #home .home-hero { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr)); align-items:center; gap:clamp(24px,4vw,60px); padding:clamp(18px,4vw,56px) 0 32px; }
+        #home .home-kicker { display:flex; align-items:center; gap:10px; color:var(--home-muted); font:12px 'JetBrains Mono',monospace; margin:0 0 22px; }
+        #home .home-kicker img { height:28px; width:28px; object-fit:contain; border-radius:5px; }
+        #home .home-headline { color:var(--home-ink); font-size:clamp(2.65rem,4.75vw,5.25rem); font-weight:800; letter-spacing:-.075em; line-height:1.01; margin:0 0 22px; overflow-wrap:anywhere; }
+        #home .home-outline { color:transparent; -webkit-text-stroke:1.5px var(--home-ink); }
+        #home .home-copy { max-width:510px; color:var(--home-muted); font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.7; margin:0 0 26px; }
+        #home .home-actions { display:flex; flex-wrap:wrap; gap:12px; }
+        #home .home-action { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:6px; padding:13px 18px; font-size:14px; font-weight:600; border:1px solid var(--home-ink); transition:opacity .2s,background .2s; text-decoration:none; }
+        #home .home-action-primary { background:var(--home-ink); color:var(--home-panel); }
+        #home .home-action-primary:hover { opacity:.82; }
+        #home .home-action-secondary { color:var(--home-ink); }
+        #home .home-action-secondary:hover { background:var(--home-inset); }
+        #home .home-card { background:var(--home-panel); border:1px solid var(--home-line); border-radius:12px; text-decoration:none; transition:border-color .2s,transform .22s; color:var(--home-ink); min-width:0; }
+        #home .home-card:hover { border-color:var(--home-ink); }
+        #home .home-feature { display:block; width:100%; overflow:hidden; padding:14px; align-self:center; }
+        #home .home-feature-media { overflow:hidden; border-radius:8px; aspect-ratio:16/10; display:grid; place-items:center; background:#e0e0e0; }
+        #home .home-feature-media img { width:100%; height:100%; object-fit:contain; display:block; transition:transform .4s ease; }
+        #home .home-feature:hover .home-feature-media img { transform:scale(1.025); }
+        #home .home-feature-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 3px 3px; }
+        #home .home-label { color:var(--home-muted); font:11px 'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.1em; }
+        #home .home-feature-title { font-size:1.125rem; font-weight:700; letter-spacing:-.025em; margin:4px 0 0; }
+        #home .home-arrow { flex-shrink:0; width:18px; height:18px; color:var(--home-muted); transition:color .2s,transform .2s; }
+        #home .home-card:hover .home-arrow { color:var(--home-ink); transform:translate(2px,-2px); }
+        #home .home-work-heading { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--home-line); margin-bottom:18px; }
+        #home .home-work-heading h2 { margin:0; font-size:1.5rem; font-weight:700; letter-spacing:-.03em; }
+        #home .home-work-grid { display:grid; grid-template-columns:repeat(1,minmax(0,1fr)); gap:16px; }
+        #home .home-section-card { display:flex; gap:14px; align-items:center; text-align:left; width:100%; padding:16px; min-height:104px; }
+        #home .home-thumb { width:66px; height:66px; flex:0 0 66px; border:1px solid var(--home-line); border-radius:10px; overflow:hidden; background:var(--home-inset); display:grid; place-items:center; }
+        #home .home-thumb img { height:100%; width:100%; object-fit:cover; display:block; }
+        #home .home-card-text { flex:1; min-width:0; }
+        #home .home-card-title { display:block; font-size:1rem; line-height:1.3; font-weight:700; letter-spacing:-.02em; }
+        #home .home-card-desc { display:block; color:var(--home-muted); font-size:.78rem; line-height:1.45; margin-top:5px; }
+        #home .home-section-card .home-arrow { width:16px; height:16px; }
+        #home .home-work { scroll-margin-top:14px; padding:24px 0 28px; }
+        #home .home-card:focus-visible, #home .home-action:focus-visible { outline:2px solid var(--home-ink); outline-offset:3px; }
+        @media (min-width:600px) { #home .home-work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #home .home-section-card:last-child { grid-column:1/-1; } }
+        @media (min-width:1280px) {
+            #home .home-work-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:24px; }
+            #home .home-section-card { grid-column:span 2; }
+            #home .home-section-card:nth-last-child(-n+2) { grid-column:span 3; }
+        }
+        @media (max-width:599px) {
+            #home .home-hero { gap:24px; padding-top:18px; }
+            #home .home-headline { letter-spacing:-.065em; }
+            #home .home-feature { padding:10px; }
+            #home .home-work { padding-top:8px; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            #home *, #home *::before, #home *::after { transition:none !important; animation:none !important; }
+        }
     </style>
 </head>
 <body class="bg-white dark:bg-black text-black dark:text-white font-sans h-screen flex overflow-hidden selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300">
@@ -256,25 +310,6 @@
         </button>
     </div>
     
-    <!-- FIXED HOME BACKGROUND MARQUEES -->
-    <div id="home-marquees" class="fixed inset-0 z-0 pointer-events-none transition-opacity opacity-100">
-        <!-- 1. Background Angled Marquee -->
-        <div class="absolute top-[65%] left-[60%] -translate-x-1/2 -translate-y-1/2 h-24 w-[200vh] flex items-center justify-center opacity-10 -rotate-12 bg-white mix-blend-difference">
-            <div class="flex animate-marquee whitespace-nowrap min-w-full">
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
-            </div>
-        </div>
-
-        <!-- 2. Foreground Angled Marquee -->
-        <div class="absolute top-[70%] left-[75%] -translate-x-1/2 -translate-y-1/2 h-24 w-[300vh] flex items-center justify-center opacity-20 rotate-[-70deg] bg-white mix-blend-difference">
-            <div class="flex animate-marquee whitespace-nowrap min-w-full">
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
-                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
-            </div>
-        </div>
-    </div>
-
     <!-- APP DETAILS MODAL (Play Store Style) -->
     <div id="app-modal" class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300">
         <!-- Close overlay -->
@@ -432,26 +467,68 @@
         <!-- Scrollable Content Area -->
         <div id="content-scroll-area" class="flex-1 overflow-y-auto p-4 lg:p-12 scroll-smooth">
             
-            <!-- SECTION: HOME -->
-            <div id="home" class="page-section active-section max-w-4xl mx-auto relative">
-                <!-- Home Content -->
-                <div class="py-12 lg:py-20 relative z-10">
-                    <p class="font-mono text-sm text-gray-500 mb-4">_Hello World</p>
-                    <h1 class="text-5xl lg:text-7xl font-bold tracking-tight mb-8">
-                        <span id="hero-part-1" class="inline-block" data-value="Creating digital">Creating digital</span> 
-                        <br>
-                        <span id="hero-voids" class="font-mono text-gray-400 dark:text-gray-600 inline-block" data-value="voids">voids</span> 
-                        <span id="hero-part-2" class="inline-block" data-value="& structures.">& structures.</span>
-                    </h1>
-                    <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed mb-10">
-                        I am a multidisciplinary designer and developer focused on monochromatic aesthetics and functional minimalism. I build things that work simply and look stark.
-                    </p>
-                    <div class="flex gap-4">
-                        <button onclick="showSection('app-dev')" class="px-6 py-3 bg-black dark:bg-white text-white dark:text-black font-medium text-sm rounded-sm hover:opacity-80 transition-opacity">
-                            View Apps
+<!-- SECTION: HOME -->
+            <div id="home" class="page-section active-section max-w-6xl mx-auto relative">
+                <div class="home-hero">
+                    <div>
+                        <div class="home-kicker">
+                            <img src="logo.png" alt="" width="28" height="28">
+                            <span>NullifiedBlank</span>
+                        </div>
+                        <h1 class="home-headline">
+                            Creating digital<br>
+                            <span class="home-outline">voids</span> &amp; structures.
+                        </h1>
+                        <p class="home-copy">I design interfaces, build practical software, and improve how e-commerce sites get found. Minimal by design, purposeful by function.</p>
+                        <div class="home-actions">
+                            <a href="#home-work" class="home-action home-action-primary" onclick="event.preventDefault(); document.getElementById('home-work').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});">Explore work <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
+                            <button type="button" class="home-action home-action-secondary" onclick="showSection('about')">About me</button>
+                        </div>
+                    </div>
+                    <a class="home-card home-feature" href="uidesigns/NullDesignSystem.html" target="_blank" rel="noopener noreferrer">
+                        <div class="home-feature-media">
+                            <img src="uidesigns/NullDesignSystem_thumb.png" alt="Null Design System — bold black typography over monochrome architectural photography" width="1662" height="936" fetchpriority="high">
+                        </div>
+                        <div class="home-feature-caption">
+                            <div>
+                                <div class="home-label">Featured project · UI / UX</div>
+                                <div class="home-feature-title">Null Design System</div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="home-arrow"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <div id="home-work" class="home-work">
+                    <div class="home-work-heading">
+                        <h2>Explore my work</h2>
+                        <span class="home-label">Design, development &amp; search</span>
+                    </div>
+                    <div class="home-work-grid">
+                        <button type="button" class="home-card home-section-card" onclick="showSection('ui-designs')">
+                            <span class="home-thumb"><img src="uidesigns/NullMorphUI_thumb.png" alt="" loading="lazy" width="652" height="369"></span>
+                            <span class="home-card-text"><span class="home-card-title">UI / UX</span><span class="home-card-desc">Interfaces &amp; design systems</span></span>
+                            <i data-lucide="arrow-up-right" class="home-arrow"></i>
                         </button>
-                        <button onclick="showSection('about')" class="px-6 py-3 border border-black dark:border-white text-black dark:text-white font-medium text-sm rounded-sm hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
-                            More Info
+                        <button type="button" class="home-card home-section-card" onclick="showSection('app-dev')">
+                            <span class="home-thumb"><img src="apps/screens/NullColorPicker1.png" alt="" loading="lazy" width="800" height="501"></span>
+                            <span class="home-card-text"><span class="home-card-title">Application Dev</span><span class="home-card-desc">Software &amp; practical tools</span></span>
+                            <i data-lucide="arrow-up-right" class="home-arrow"></i>
+                        </button>
+                        <button type="button" class="home-card home-section-card" onclick="showSection('seo')">
+                            <span class="home-thumb"><i data-lucide="chart-no-axes-combined" class="w-8 h-8"></i></span>
+                            <span class="home-card-text"><span class="home-card-title">SEO</span><span class="home-card-desc">Search visibility &amp; analytics</span></span>
+                            <i data-lucide="arrow-up-right" class="home-arrow"></i>
+                        </button>
+                        <button type="button" class="home-card home-section-card" onclick="showSection('graphic-design')">
+                            <span class="home-thumb"><img src="graphics/Nanumu_1.jpg" alt="" loading="lazy" width="1080" height="1080"></span>
+                            <span class="home-card-text"><span class="home-card-title">Graphic Design</span><span class="home-card-desc">Branding &amp; visual communication</span></span>
+                            <i data-lucide="arrow-up-right" class="home-arrow"></i>
+                        </button>
+                        <button type="button" class="home-card home-section-card" onclick="showSection('art')">
+                            <span class="home-thumb"><img src="art/Breathe%202025.jfif" alt="" loading="lazy" width="3000" height="3000"></span>
+                            <span class="home-card-text"><span class="home-card-title">Art</span><span class="home-card-desc">Illustration &amp; visual experiments</span></span>
+                            <i data-lucide="arrow-up-right" class="home-arrow"></i>
                         </button>
                     </div>
                 </div>
@@ -1061,25 +1138,6 @@
             }, 2000); 
         }
 
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
-
-        function glitchText(element, loop = false) {
-            if(!element) return;
-            const originalText = element.dataset.value;
-            let iteration = 0;
-            
-            clearInterval(element.dataset.interval);
-
-            element.dataset.interval = setInterval(() => {
-                element.innerText = originalText.split("").map((letter, index) => {
-                    if(index < iteration) return originalText[index];
-                    return letters[Math.floor(Math.random() * letters.length)];
-                }).join("");
-                if(iteration >= originalText.length) clearInterval(element.dataset.interval);
-                iteration += 1 / 3; 
-            }, 30);
-        }
-
         function triggerMorph() {
             const introLogo = document.getElementById('intro-logo');
             const introLogoFallback = document.getElementById('intro-logo-fallback');
@@ -1170,17 +1228,6 @@
                     targetTitle.style.transition = 'opacity 0.3s';
                 }
                 
-                const part1 = document.getElementById('hero-part-1');
-                const voids = document.getElementById('hero-voids');
-                const part2 = document.getElementById('hero-part-2');
-                
-                if (part1) glitchText(part1);
-                if (voids) {
-                    glitchText(voids);
-                    setInterval(() => { glitchText(voids); }, 4000);
-                }
-                if (part2) glitchText(part2);
-                 
             }, 1500); 
         }
 
@@ -1245,9 +1292,6 @@
             }
         }
 
-        // Added module-level variable to track the timer
-        let marqueeTimeout;
-
         function showSection(sectionId) {
             document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active-section'));
             const target = document.getElementById(sectionId);
@@ -1256,28 +1300,6 @@
                 document.getElementById('content-scroll-area').scrollTo({top: 0, behavior: 'smooth'});
             }
             
-            // Updated Marquee Logic: Instant Hiding on Exit
-            const marquees = document.getElementById('home-marquees');
-            if (marquees) {
-                if (sectionId === 'home') {
-                    // ENTERING HOME: Smooth Fade In
-                    marquees.classList.remove('hidden');
-                    
-                    // Force reflow
-                    void marquees.offsetWidth;
-                    
-                    // Trigger fade in (slow)
-                    marquees.classList.remove('opacity-0');
-                    marquees.classList.add('duration-1000'); 
-                } else {
-                    // LEAVING HOME: INSTANT HIDE
-                    marquees.classList.add('hidden');
-                    marquees.classList.add('opacity-0');
-                    // Reset duration for next entry
-                    marquees.classList.remove('duration-1000');
-                }
-            }
-
             document.querySelectorAll('.nav-item').forEach(nav => {
                 nav.classList.remove('active');
                 const i = nav.querySelector('svg') || nav.querySelector('i');
