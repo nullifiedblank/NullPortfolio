@@ -213,7 +213,12 @@
         #home .home-kicker { display:flex; align-items:center; gap:10px; color:var(--home-muted); font:12px 'JetBrains Mono',monospace; margin:0 0 22px; }
         #home .home-kicker img { height:28px; width:28px; object-fit:contain; border-radius:5px; }
         #home .home-headline { color:var(--home-ink); font-size:clamp(2.65rem,4.75vw,5.25rem); font-weight:800; letter-spacing:-.075em; line-height:1.01; margin:0 0 22px; overflow-wrap:anywhere; }
-        #home .home-outline { color:transparent; -webkit-text-stroke:1.5px var(--home-ink); }
+        #home .home-outline { position:relative; display:inline-block; color:transparent; -webkit-text-stroke:1.5px var(--home-ink); white-space:nowrap; }
+        #home .home-voids-label { opacity:0; }
+        #home .home-voids-effect { position:absolute; inset:0; color:transparent; transition:color .28s ease; }
+        @media (hover:hover) and (pointer:fine) {
+            #home .home-outline:hover .home-voids-effect { color:var(--home-muted); }
+        }
         #home .home-copy { max-width:510px; color:var(--home-muted); font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.7; margin:0 0 26px; }
         #home .home-actions { display:flex; flex-wrap:wrap; gap:12px; }
         #home .home-action { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:6px; padding:13px 18px; font-size:14px; font-weight:600; border:1px solid var(--home-ink); transition:opacity .2s,background .2s; text-decoration:none; }
@@ -640,7 +645,7 @@
                         </div>
                         <h1 class="home-headline">
                             Creating digital<br>
-                            <span class="home-outline">voids</span> &amp; structures.
+                            <span id="hero-voids" class="home-outline"><span class="home-voids-label">voids</span><span class="home-voids-effect" aria-hidden="true">voids</span></span> &amp; structures.
                         </h1>
                         <p class="home-copy">I design interfaces, build practical software, and improve how e-commerce sites get found. Minimal by design, purposeful by function.</p>
                         <div class="home-actions">
@@ -1563,6 +1568,44 @@
             }, 300); 
         }
 
+
+        // A brief, stable-width scramble on the identity word, instead of a repeating timer.
+        (() => {
+            const word = document.getElementById('hero-voids');
+            const visual = word?.querySelector('.home-voids-effect');
+            if (!visual) return;
+            const original = 'voids';
+            const alphabet = 'vxouserinl01';
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let animation = 0;
+            function restore() {
+                cancelAnimationFrame(animation);
+                animation = 0;
+                visual.textContent = original;
+            }
+            word.addEventListener('pointerenter', event => {
+                if (event.pointerType === 'touch' || reduced.matches) return;
+                restore();
+                const start = performance.now();
+                let lastFrame = -1;
+                function tick(now) {
+                    const elapsed = now - start;
+                    if (elapsed >= 360 || reduced.matches) { restore(); return; }
+                    const frame = Math.floor(elapsed / 48);
+                    if (frame !== lastFrame) {
+                        lastFrame = frame;
+                        const settled = Math.floor(elapsed / 360 * original.length);
+                        visual.textContent = [...original].map((char,index) =>
+                            index < settled || Math.random() > .45 ? char : alphabet[Math.floor(Math.random()*alphabet.length)]
+                        ).join('');
+                    }
+                    animation = requestAnimationFrame(tick);
+                }
+                animation = requestAnimationFrame(tick);
+            });
+            word.addEventListener('pointerleave', restore);
+            reduced.addEventListener?.('change', restore);
+        })();
         // SEO prototype dashboard: deterministic, fictional dataset.
         (() => {
             const section = document.getElementById('seo');
