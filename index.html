@@ -208,6 +208,7 @@
         /* Home: editorial layout using the portfolio's existing card palette. */
         #home { --home-ink:#050505; --home-muted:#6b7280; --home-line:#e5e7eb; --home-panel:#ffffff; --home-inset:#f3f4f6; --home-title-muted:#4b5563; }
         .dark #home { --home-ink:#ffffff; --home-muted:#9ca3af; --home-line:#1f2937; --home-panel:#18181b; --home-inset:#27272a; --home-title-muted:#d1d5db; }
+        #home { z-index:1; }
         #home .home-hero { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr)); align-items:center; gap:clamp(24px,4vw,60px); padding:clamp(18px,4vw,56px) 0 32px; }
         #home .home-kicker { display:flex; align-items:center; gap:10px; color:var(--home-muted); font:12px 'JetBrains Mono',monospace; margin:0 0 22px; }
         #home .home-kicker img { height:28px; width:28px; object-fit:contain; border-radius:5px; }
@@ -256,7 +257,7 @@
             #home .home-work { padding-top:8px; }
         }
         @media (prefers-reduced-motion:reduce) {
-            #home *, #home *::before, #home *::after { transition:none !important; animation:none !important; }
+            #home *, #home *::before, #home *::after, #home-marquees .animate-marquee { transition:none !important; animation:none !important; }
         }
     </style>
 </head>
@@ -310,6 +311,25 @@
         </button>
     </div>
     
+    <!-- FIXED HOME BACKGROUND MARQUEES -->
+    <div id="home-marquees" aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none transition-opacity opacity-100">
+        <!-- 1. Background Angled Marquee -->
+        <div class="absolute top-[65%] left-[60%] -translate-x-1/2 -translate-y-1/2 h-24 w-[200vh] flex items-center justify-center opacity-10 -rotate-12 bg-white mix-blend-difference">
+            <div class="flex animate-marquee whitespace-nowrap min-w-full">
+                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
+                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
+            </div>
+        </div>
+
+        <!-- 2. Foreground Angled Marquee -->
+        <div class="absolute top-[70%] left-[75%] -translate-x-1/2 -translate-y-1/2 h-24 w-[300vh] flex items-center justify-center opacity-20 rotate-[-70deg] bg-white mix-blend-difference">
+            <div class="flex animate-marquee whitespace-nowrap min-w-full">
+                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
+                 <span class="px-12 font-black text-6xl text-black tracking-widest">NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL NULL</span>
+            </div>
+        </div>
+    </div>
+
     <!-- APP DETAILS MODAL (Play Store Style) -->
     <div id="app-modal" class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300">
         <!-- Close overlay -->
@@ -481,8 +501,7 @@
                         </h1>
                         <p class="home-copy">I design interfaces, build practical software, and improve how e-commerce sites get found. Minimal by design, purposeful by function.</p>
                         <div class="home-actions">
-                            <a href="#home-work" class="home-action home-action-primary" onclick="event.preventDefault(); document.getElementById('home-work').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});">Explore work <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
-                            <button type="button" class="home-action home-action-secondary" onclick="showSection('about')">About me</button>
+                            <button type="button" class="home-action home-action-primary" onclick="showSection('about')">About me</button>
                         </div>
                     </div>
                     <a class="home-card home-feature" href="uidesigns/NullDesignSystem.html" target="_blank" rel="noopener noreferrer">
@@ -1300,6 +1319,28 @@
                 document.getElementById('content-scroll-area').scrollTo({top: 0, behavior: 'smooth'});
             }
             
+            // Updated Marquee Logic: Instant Hiding on Exit
+            const marquees = document.getElementById('home-marquees');
+            if (marquees) {
+                if (sectionId === 'home') {
+                    // ENTERING HOME: Smooth Fade In
+                    marquees.classList.remove('hidden');
+                    
+                    // Force reflow
+                    void marquees.offsetWidth;
+                    
+                    // Trigger fade in (slow)
+                    marquees.classList.remove('opacity-0');
+                    marquees.classList.add('duration-1000'); 
+                } else {
+                    // LEAVING HOME: INSTANT HIDE
+                    marquees.classList.add('hidden');
+                    marquees.classList.add('opacity-0');
+                    // Reset duration for next entry
+                    marquees.classList.remove('duration-1000');
+                }
+            }
+
             document.querySelectorAll('.nav-item').forEach(nav => {
                 nav.classList.remove('active');
                 const i = nav.querySelector('svg') || nav.querySelector('i');
